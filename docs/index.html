@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uno Quad | Workbench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:#142638;font:16px/1.5 system-ui}main{max-width:1100px;padding:24px;margin:auto}
+nav,header,.buttons,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:14px 0;border-bottom:1px solid #b8c3c7}a{color:#00635e;font-weight:600}h1{font-size:clamp(36px,6vw,78px);line-height:1;margin:24px 0 12px;letter-spacing:-.05em}h2{line-height:1.15;font-size:28px}header p{max-width:520px}
+section{margin-top:26px;padding:24px;border-radius:18px;background:white}article{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:center}img{width:100%;border-radius:12px}
+button,input{font:inherit;border-radius:8px;border:1px solid #bfcdcb;padding:8px}button{cursor:pointer;background:#006660;color:white;border:none;padding:10px 16px}button:disabled{opacity:.42;cursor:default}small{font-weight:700;letter-spacing:.08em;color:#006660}strong{color:#a94122}
+label{display:block;margin:12px 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e3e7e8;text-align:left;padding:7px}input[type=number]{width:100px}output{font-size:26px;font-weight:bold}footer{margin:20px 0}progress{width:100%;accent-color:#006660}
+@media(max-width:760px){article{display:block}main,section{padding:12px}td,th{padding:4px;font-size:14px}input[type=number]{width:76px}}
+</style></head>
+<body><main><nav><b>UNO / QUAD</b><a href="https://github.com/Chirag-R-Karanth/Drone/tree/main">Source</a><a href="https://github.com/Chirag-R-Karanth/Drone/blob/main/reports/engineering.pdf">Engineering report</a><a href="#cost">Budget</a></nav>
+<header><div><h1>Build the bench.</h1><p>Start with four sensor wires. Check one subsystem at a time. The drawings match the Uno R3 firmware.</p></div><strong>PROTOTYPE · PROPS OFF</strong></header>
+<section><article><img id="drawing" src="logic.svg" alt="Sensor connections"><div aria-live="polite">
+<small id="counter"></small><h2 id="title"></h2><p id="detail"></p>
+<label><input type="checkbox" id="done"> I checked this step</label>
+<progress id="progress" max="6" value="0"></progress>
+<div class="buttons"><button id="back">Back</button><button id="next">Next step</button></div>
+</div></article>
+<p>Use the <a href="https://github.com/Chirag-R-Karanth/Drone/blob/main/README.md">full assembly guide</a> for detailed wiring, power checks and stop conditions.</p></section>
+<section id="cost"><small>PARTS / INDIA</small><h2>Estimate your build</h2><p>Enter local quotes in rupees. Set the unit price to zero for items you own. Blank items stay unpriced.</p>
+<table><thead><tr><th>Part</th><th>Qty</th><th>Unit ₹</th><th>Total ₹</th></tr></thead><tbody id="parts"></tbody></table>
+<footer><output id="total"></output><button id="export">Save CSV</button></footer></section>
+<footer><a href="https://github.com/Chirag-R-Karanth/Drone/tree/main/lab">Simulation and telemetry tools</a><span>Local calculations · no upload</span></footer>
+</main><script src="workbench.js"></script></body></html>
