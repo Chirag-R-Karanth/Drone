@@ -1,0 +1,34 @@
+Model {
+  Name "UnoQuad"
+  Version 8.0
+  Solver "FixedStepDiscrete"
+  FixedStep "0.005"
+  StartTime "0.0"
+  StopTime "8.0"
+  System {
+    Name "UnoQuad"
+    Location [100, 100, 960, 530]
+    Block {
+      BlockType S-Function
+      Name "Quad dynamics and controller"
+      FunctionName "quad_step"
+      Ports [0, 1]
+      Position [80, 130, 310, 210]
+    }
+    Block {
+      BlockType ToWorkspace
+      Name "Log estimates and motors"
+      VariableName "flight"
+      SaveFormat "Array"
+      MaxDataPoints "inf"
+      SampleTime "-1"
+      Position [450, 145, 660, 195]
+    }
+    Line {
+      SrcBlock "Quad dynamics and controller"
+      SrcPort 1
+      DstBlock "Log estimates and motors"
+      DstPort 1
+    }
+  }
+}
