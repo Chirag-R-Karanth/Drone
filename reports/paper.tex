@@ -1,0 +1,39 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,graphicx}
+\title{A Reproducible Tilt Estimation Bench for an Uno R3 Quadcopter}
+\author{\IEEEauthorblockN{Uno Quadcopter Project}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare a first-order complementary filter and a two-state tilt and bias estimator in forty paired synthetic trials. Median root mean square roll error is 0.234 and 0.115 degrees respectively. An independent beam calculation suggests that a 50 Hz telemetry stream cannot resolve the first modeled bending mode. All accuracy and structural findings are simulation results.
+\end{abstract}
+\section{Experimental system}
+The embedded implementation reads an MPU-6050 over I2C and estimates tilt at a nominal 200 Hz. A separate monitoring build reports motion at approximately 50 Hz with outputs disabled. The host implementation operates on the same angle convention. We exclude absolute heading since gravity cannot determine it.
+\section{Methods}
+Let $a$ denote roll from gravity, $\omega$ the measured rate and $h=0.005$ s. With $\alpha=0.45/(0.45+h)$ the baseline is
+\[
+\theta_k=\alpha(\theta_{k-1}+h\omega_k)+(1-\alpha)a_k .
+\]
+The second estimator propagates $x=[\theta,b]^T$ using
+\[
+F=\begin{bmatrix}1&-h\\0&1\end{bmatrix},\quad
+B=[h,0]^T,\quad H=[1,0].
+\]
+The prior is $Fx+B\omega$, with covariance $FPF^T+h\,\mathrm{diag}(0.01,0.0001)$. Initial covariance is $\mathrm{diag}(4,1)$. The gain $PH^T/(HPH^T+1)$ weights the innovation with prior covariance $P$. Both estimators skip the gravity update over $3<t<3.4$ s.
+\section{Paired trials}
+Each seed from 0 through 39 generates eight seconds of $20\sin(1.5t)$ degrees with Gaussian bias, rate and angle noise. Standard deviations are 0.65 degrees/s, 0.4 degrees/s and one degree respectively. For each trial we compute $\sqrt{\sum_k(\hat\theta_k-\theta_k)^2/N}$.
+\begin{table}[h]
+\centering
+\caption{Roll RMSE across trials in degrees}
+\begin{tabular}{lrr}
+Estimator & Median & 95th percentile\\\hline
+Complementary & 0.23405 & 0.56524\\
+Tilt and bias & 0.11529 & 0.14857
+\end{tabular}
+\end{table}
+The distribution is consistent with a benefit from explicit bias estimation under the injected disturbances. The design does not isolate bias estimation from parameter tuning.
+\section{Mechanical sampling constraint}
+A clamped beam of length 0.17 m with 0.07 kg tip mass, rectangular 20 by 12 mm cross section, density 1240 kg/m$^3$ and modulus 2 GPa gives a 32.97 Hz first mode with sixteen Euler--Bernoulli elements. Eight elements agree to 0.001 Hz. The monitor's Nyquist frequency is only 25 Hz. Higher-rate acquisition with appropriate anti-alias filtering is necessary to assess resonance.
+\section{Limitations and reproducibility}
+Neither estimator has been compared against a physical angle reference. The arm calculation omits fasteners, anisotropy and excitation. Reproduce the paired trials with \texttt{python -m lab.monte} and the beam calculation with \texttt{python -m lab.fea} from the project root. The results cannot qualify a vehicle for flight.
+\end{document}
