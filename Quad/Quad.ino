@@ -9,6 +9,17 @@
 #error Invalid MODE
 #endif
 
+// Uncomment for read-only 50 Hz CSV. Keep disabled for normal MODE 0 output.
+// #define BENCH_STREAM
+#if defined(BENCH_STREAM) && MODE != 0
+#error Bench streaming requires MODE 0
+#endif
+#ifdef BENCH_STREAM
+float dieC;
+// Set only after fitting and calibrating external transducers.
+constexpr float voltsPerCount=0, ampsPerCount=0, zeroCurrentCount=0;
+#endif
+
 Fusion attitude;
 RatePI rollPI,pitchPI,yawPI;
 Radio radio;
@@ -56,7 +67,11 @@ void sample() {
   fetch(0x3A,15);
   if(!(Wire.read()&1)) fail();
   for(float &v:a) v=word16()/8192.0f;
+#ifdef BENCH_STREAM
+  dieC=word16()/340.0f+36.53f;
+#else
   word16(); // temperature
+#endif
   for(int i=0;i<3;i++) w[i]=word16()/65.5f-bias[i];
   w[1]=-w[1]; w[2]=-w[2];
 }
@@ -151,6 +166,21 @@ void loop() {
   digitalWrite(LED_BUILTIN,armed);
 #if MODE
   pulses();
+#elif defined(BENCH_STREAM)
+  if(now-lastPrint>=20000UL) {
+    lastPrint=now;
+    Serial.print(F("B,")); Serial.print(millis());
+    Serial.print(','); Serial.print(attitude.roll);
+    Serial.print(','); Serial.print(attitude.pitch);
+    for(float v:a) { Serial.print(','); Serial.print(v,4); }
+    for(float v:w) { Serial.print(','); Serial.print(v); }
+    Serial.print(','); Serial.print(dieC);
+    Serial.print(',');
+    if(voltsPerCount>0) Serial.print(analogRead(A0)*voltsPerCount,3);
+    Serial.print(',');
+    if(ampsPerCount>0) Serial.print((analogRead(A1)-zeroCurrentCount)*ampsPerCount,3);
+    Serial.println();
+  }
 #else
   if(now-lastPrint>=150000UL) {
     lastPrint=now;

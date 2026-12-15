@@ -19,3 +19,4 @@ jobs:
           for mode in {0..5}; do
             arduino-cli compile -b arduino:avr:uno --build-property "compiler.cpp.extra_flags=-DMODE=$mode" Quad
           done
+          arduino-cli compile -b arduino:avr:uno --build-property "compiler.cpp.extra_flags=-DBENCH_STREAM" Quad
