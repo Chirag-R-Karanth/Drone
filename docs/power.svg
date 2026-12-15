@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550">
+<rect width="100%" height="100%" fill="#101e30" rx="18"/>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#f5faff" font-weight="600" font-size="21">
+<text x="500" y="47" font-size="28">03    /    Power distribution     •     Battery disconnected during assembly</text>
+<rect x="22" y="178" width="178" height="110" rx="14" fill="#23415a"/>
+<text x="111" y="221" fill="#fff">3S LiPo</text>
+<text x="111" y="258" fill="#fff">XT60</text>
+<rect x="293" y="83" width="149" height="431" rx="14" fill="#23415a"/>
+<text x="368" y="133" fill="#fff">PDB</text>
+<text x="368" y="240" fill="#fff">+ to +</text>
+<text x="368" y="282" fill="#fff">− to −</text>
+<path d="M442 110 L540 110" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M200 220 L293 220" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M442 130 L540 130" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<path d="M200 240 L293 240" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<rect x="540" y="86" width="150" height="68" rx="14" fill="#713c42"/>
+<text x="615" y="127" fill="#fff">ESC 1</text>
+<rect x="807" y="86" width="172" height="68" rx="14" fill="#23415a"/>
+<text x="893" y="127" fill="#fff">Motor 1</text>
+<path d="M690 107 L807 107" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 120 L807 120" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 133 L807 133" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M442 197 L540 197" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M442 217 L540 217" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<rect x="540" y="173" width="150" height="68" rx="14" fill="#713c42"/>
+<text x="615" y="214" fill="#fff">ESC 2</text>
+<rect x="807" y="173" width="172" height="68" rx="14" fill="#23415a"/>
+<text x="893" y="214" fill="#fff">Motor 2</text>
+<path d="M690 194 L807 194" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 207 L807 207" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 220 L807 220" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M442 284 L540 284" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M442 304 L540 304" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<rect x="540" y="260" width="150" height="68" rx="14" fill="#713c42"/>
+<text x="615" y="301" fill="#fff">ESC 3</text>
+<rect x="807" y="260" width="172" height="68" rx="14" fill="#23415a"/>
+<text x="893" y="301" fill="#fff">Motor 3</text>
+<path d="M690 281 L807 281" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 294 L807 294" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 307 L807 307" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M442 371 L540 371" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M442 391 L540 391" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<rect x="540" y="347" width="150" height="68" rx="14" fill="#713c42"/>
+<text x="615" y="388" fill="#fff">ESC 4</text>
+<rect x="807" y="347" width="172" height="68" rx="14" fill="#23415a"/>
+<text x="893" y="388" fill="#fff">Motor 4</text>
+<path d="M690 368 L807 368" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 381 L807 381" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M690 394 L807 394" stroke="#ffd17b" stroke-width="5" stroke-linecap="round"/>
+<path d="M442 458 L540 458" stroke="#ff7979" stroke-width="6" stroke-linecap="round"/>
+<path d="M442 478 L540 478" stroke="#aabaca" stroke-width="6" stroke-linecap="round"/>
+<rect x="540" y="434" width="150" height="68" rx="14" fill="#12665c"/>
+<text x="615" y="475" fill="#fff">5V UBEC</text>
+<rect x="807" y="434" width="172" height="68" rx="14" fill="#23415a"/>
+<text x="893" y="475" fill="#fff">Uno USB-B</text>
+<path d="M690 468 L807 468" stroke="#68dfca" stroke-width="6" stroke-linecap="round"/>
+<text x="151" y="394" fill="#ff7979">Red = battery +</text>
+<text x="151" y="430" fill="#fff">Grey = battery −</text>
+<text x="151" y="466" fill="#68dfca">Teal = USB 5V</text>
+</g>
+</svg>

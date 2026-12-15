@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550">
+<rect width="100%" height="100%" fill="#101e30" rx="18"/>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#f5faff" font-weight="600" font-size="21">
+<text x="500" y="47" font-size="28">01    /    Top view     •     Nose points up</text>
+<path d="M220 150 L780 440" stroke="#526981" stroke-width="45" stroke-linecap="round"/>
+<path d="M220 440 L780 150" stroke="#526981" stroke-width="45" stroke-linecap="round"/>
+<rect x="360" y="186" width="280" height="222" rx="14" fill="#23415a"/>
+<text x="500" y="224" fill="#fff">UNO R3 + IMU</text>
+<text x="500" y="280" fill="#7ef5d3">↑  +X forward</text>
+<text x="500" y="319" fill="#7ef5d3">←  +Y left</text>
+<text x="500" y="368" fill="#fff">+Z toward you</text>
+<rect x="105" y="100" width="230" height="100" rx="14" fill="#116965"/>
+<text x="220" y="142" fill="#fff">Front left</text>
+<text x="220" y="175" fill="#fff">1   D2   CW</text>
+<rect x="665" y="100" width="230" height="100" rx="14" fill="#116965"/>
+<text x="780" y="142" fill="#fff">Front right</text>
+<text x="780" y="175" fill="#fff">2   D3   CCW</text>
+<rect x="665" y="390" width="230" height="100" rx="14" fill="#116965"/>
+<text x="780" y="432" fill="#fff">Rear right</text>
+<text x="780" y="465" fill="#fff">3   D4   CW</text>
+<rect x="105" y="390" width="230" height="100" rx="14" fill="#116965"/>
+<text x="220" y="432" fill="#fff">Rear left</text>
+<text x="220" y="465" fill="#fff">4   D5   CCW</text>
+<text x="500" y="119" fill="#ffca77">▲ FRONT</text>
+<text x="500" y="525" fill="#fff">CW = clockwise     /     CCW = counterclockwise     /     Viewed from above</text>
+</g>
+</svg>
