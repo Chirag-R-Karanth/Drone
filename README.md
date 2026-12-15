@@ -1,4 +1,6 @@
-﻿# Build an Uno R3 quadcopter
+> **r branch** · [Open the analysis project and instructions](analysis/README.md)
+
+# Build an Uno R3 quadcopter
 
 Start with the Uno you already own. Your first milestone is seeing the correct tilt on a computer with only four sensor wires. Add the radio next. Leave the battery and motors for later.
 

@@ -1,0 +1,23 @@
+args <- commandArgs(trailingOnly=TRUE)
+if(!length(args)) stop("Pass the MODE 0 serial capture path")
+rows <- lapply(readLines(args[1],warn=FALSE),function(line){
+  fields <- strsplit(trimws(line),"[[:space:]]+")[[1]]
+  if(length(fields)==9 && fields[4]=="NO_RX")
+    fields <- c(fields[1:3],rep(NA_character_,5),fields[5:9])
+  if(length(fields)!=13 || fields[9]!="|") return(NULL)
+  v <- suppressWarnings(as.numeric(fields[-9]))
+  if(!all(is.finite(v[c(1:3,9:12)]))) return(NULL)
+  v
+})
+m <- do.call(rbind,rows)
+if(is.null(m)) stop("No MODE 0 records found")
+colnames(m) <- c("roll_deg","pitch_deg","yaw_deg_s",paste0("ch",1:5),paste0("us",1:4))
+dir.create("results",showWarnings=FALSE)
+write.csv(m,"results/monitor.csv",row.names=FALSE)
+pdf("results/monitor.pdf")
+par(mfrow=c(2,1))
+matplot(m[,1:2,drop=FALSE],type="l",xlab="Sample",ylab="Degrees",main="Roll and pitch")
+legend("topright",c("Roll","Pitch"),col=1:2,lty=1:2)
+matplot(m[,9:12,drop=FALSE],type="l",xlab="Sample",ylab="Simulated pulse (us)")
+legend("topright",paste0("M",1:4),col=1:4,lty=1:4)
+dev.off()
