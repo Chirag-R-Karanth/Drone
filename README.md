@@ -1,4 +1,19 @@
-﻿# Build an Uno R3 quadcopter
+# Build an Uno R3 quadcopter
+
+## Project guide
+
+[Engineering report (PDF)](reports/engineering.pdf) · [Five phase reports](reports/README.md) · [Architecture](docs/architecture.md) · [Research paper source](reports/paper.tex)
+
+| Goal | Start here |
+|---|---|
+| Explore the project without hardware | [Python 3D simulator and estimator experiments](lab/README.md) |
+| See live tilt or replay a CSV | [Desktop dashboard](lab/BENCH.md) |
+| Compare models | [R analysis](analysis/README.md) and [Simulink](simulation/README.md) |
+| Inspect the boards | [UnoHub](electronics/README.md) and [UnoShield prototype](electronics/v2/README.md) |
+| Inspect mechanical designs | [Commercial frame mounts](mechanical/README.md) and [custom frame](mechanical/v2/README.md) |
+| Step through assembly and estimate costs | Open [docs/index.html](docs/index.html) locally after extracting the repository. Export the budget as CSV. |
+
+The default firmware stays on the Uno R3. [STM32 and FreeRTOS are deferred](https://github.com/Chirag-R-Karanth/Drone/issues/1). The instructions below cover the commercial frame and original harness.
 
 Start with the Uno you already own. Your first milestone is seeing the correct tilt on a computer with only four sensor wires. Add the radio next. Leave the battery and motors for later.
 
