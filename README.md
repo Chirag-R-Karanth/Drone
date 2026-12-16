@@ -2,7 +2,7 @@
 
 ## Project guide
 
-[Engineering report (PDF)](reports/engineering.pdf) · [Five phase reports](reports/README.md) · [Architecture](docs/architecture.md) · [Research paper source](reports/paper.tex)
+[Engineering report (PDF)](reports/engineering.pdf) · [Phase reports](reports/README.md) · [Architecture](docs/architecture.md) · [Research paper source](reports/paper.tex)
 
 | Goal | Start here |
 |---|---|

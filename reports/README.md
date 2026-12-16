@@ -11,6 +11,7 @@
 | 3 | [Instrumentation](03-instrumentation.md) | The optional USB build added 122 flash bytes |
 | 4 | [Electronics and mechanics](04-design.md) | The first idealized arm mode is near 33 Hz |
 | 5 | [Validation and release](05-validation.md) | Eleven local checks passed. Physical gates remain open |
+| 6 | [Recording timing](06-timing.md) | All 1,499 synthetic intervals measured 20 ms |
 
 The biggest measurement gap is vibration. The optional dashboard targets 50 samples per second, too slow to measure the predicted first bending mode without aliasing. Collect a higher-rate trace independently before choosing a notch frequency. The 65 Hz DSP test uses synthetic data and does not identify a real airframe resonance.
 
