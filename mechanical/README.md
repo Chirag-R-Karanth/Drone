@@ -13,3 +13,13 @@ Open quad.scad in OpenSCAD and use F5 for the assembly view. The nose is +Y. Cha
 3. Fit four 28 mm M3 standoffs at x = +/-44 and y = +/-13. Fit one bridge across each pair at constant y. Check USB and cable access.
 4. Bolt the tray to the inner holes of both bridges. Center the IMU with a thin insulating mounting pad. Keep its X arrow forward. Confirm the sensor fits between fasteners.
 5. Check for flex and interference on the bench with props removed. The board, antenna, ESCs and cable harness need separate clearance checks. This is a prototype electronics mount for a purchased frame. It has no structural or flight qualification.
+
+## CAD visualization and simulations
+
+- [Offline interactive viewer](viewer/README.md) — both designs and individual parts.
+- [Exploded-to-assembled custom frame animation](animation/README.md) — MP4 and GIF.
+- [Structural analysis and virtual wind tunnel](studies/README.md) — executed
+  Python continuum FEA and reduced-Re LBM, plots, raw results, APDL deck and
+  Fluent geometry handoff. ANSYS execution remains pending.
+
+![Custom frame animation](animation/assembly.gif)
