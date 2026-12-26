@@ -1,0 +1,20 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    location "0";
+    object k;
+}
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform @VALUE@;
+boundaryField
+{
+    inlet { type fixedValue; value uniform @VALUE@; }
+    outlet { type inletOutlet; inletValue uniform @VALUE@; value uniform @VALUE@; }
+    sideMin { type symmetryPlane; }
+    sideMax { type symmetryPlane; }
+    bottom { type symmetryPlane; }
+    top { type symmetryPlane; }
+    drone { type kqRWallFunction; value uniform @VALUE@; }
+}

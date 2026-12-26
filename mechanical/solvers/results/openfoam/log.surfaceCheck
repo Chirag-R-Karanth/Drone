@@ -1,0 +1,87 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceCheck constant/triSurface/drone.stl
+Date   : Dec 26 2026
+Time   : 21:20:20
+Host   : e9190f1d4cdd
+PID    : 10
+I/O    : uncollated
+Case   : /tmp/drone-foam-run2
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Reading surface from "constant/triSurface/drone.stl" ...
+
+Statistics:
+Triangles    : 8312 in 1 region(s)
+Vertices     : 4072
+Bounding Box : (-0.179099 -0.179099 -0.06) (0.179099 0.179099 0.06)
+
+Region	Size
+------	----
+OpenSCAD_Model	8312
+
+
+Surface has no illegal triangles.
+
+Triangle quality (equilateral=1, collapsed=0):
+    0 .. 0.05  : 0.459817
+    0.05 .. 0.1  : 0.08205
+    0.1 .. 0.15  : 0.105751
+    0.15 .. 0.2  : 0.1955
+    0.2 .. 0.25  : 0.00685756
+    0.25 .. 0.3  : 0.0114293
+    0.3 .. 0.35  : 0.0103465
+    0.35 .. 0.4  : 0.00637632
+    0.4 .. 0.45  : 0.00673725
+    0.45 .. 0.5  : 0.0335659
+    0.5 .. 0.55  : 0.0199711
+    0.55 .. 0.6  : 0.00336862
+    0.6 .. 0.65  : 0.00697786
+    0.65 .. 0.7  : 0.001564
+    0.7 .. 0.75  : 0.0218961
+    0.75 .. 0.8  : 0.0153994
+    0.8 .. 0.85  : 0.00276708
+    0.85 .. 0.9  : 0.00120308
+    0.9 .. 0.95  : 0.00433109
+    0.95 .. 1  : 0.00409047
+
+    min 3.43023e-06 for triangle 3511
+    max 0.999695 for triangle 2505
+
+Edges:
+    min 3.72529e-09 for edge 4655 points (-0.0567626 -0.0237626 0)(-0.0567626 -0.0237626 0)
+    max 0.136 for edge 2152 points (0.068 -0.068 0)(0.068 0.068 0)
+
+Checking for points less than 1e-6 of bounding box ((0.358198 0.358198 0.12) metre) apart.
+Found 0 nearby points.
+
+Surface is closed. All edges connected to two faces.
+
+Number of unconnected parts : 2
+Splitting surface into parts ...
+
+Wrote zoning to "constant/triSurface/drone.vtp"
+
+writing part 0 size 8300 to "constant/triSurface/drone_0.obj"
+writing part 1 size 12 to "constant/triSurface/drone_1.obj"
+
+Number of zones (connected area with consistent normal) : 2
+More than one normal orientation.
+Wrote zoning to "constant/triSurface/drone.vtp"
+
+writing part 0 size 8300 to "constant/triSurface/drone_normal_0.obj"
+writing part 1 size 12 to "constant/triSurface/drone_normal_1.obj"
+
+
+End

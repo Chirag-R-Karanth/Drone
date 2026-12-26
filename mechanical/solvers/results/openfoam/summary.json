@@ -1,0 +1,31 @@
+{
+  "iteration": 350.0,
+  "cells": 122905,
+  "inlet_speed_m_s": 5.0,
+  "rho_kg_m3": 1.225,
+  "standard_mesh_check_passed": true,
+  "extended_mesh_check_passed": false,
+  "final_initial_residuals": {
+    "iteration": 350,
+    "Ux": 9.2499898e-05,
+    "Uy": 0.00078728735,
+    "Uz": 0.00088862012,
+    "p": 0.0029840397,
+    "continuity_local": 5.2188219e-06,
+    "continuity_global": 5.9232818e-07,
+    "omega": 2.6186375e-05,
+    "k": 0.00026214828
+  },
+  "sampled_slice_extrema": {
+    "xy": {
+      "speed_max_m_s": 5.7548441886901855,
+      "pressure_min_Pa": -10.236141204833984,
+      "pressure_max_Pa": 15.28770637512207
+    },
+    "xz": {
+      "speed_max_m_s": 5.9086761474609375,
+      "pressure_min_Pa": -11.567651748657227,
+      "pressure_max_Pa": 14.754470825195312
+    }
+  }
+}

@@ -11,7 +11,7 @@
 | Compare models | [R analysis](analysis/README.md) and [Simulink](simulation/README.md) |
 | Inspect the boards | [UnoHub](electronics/README.md) and [UnoShield prototype](electronics/v2/README.md) |
 | Inspect mechanical designs | [Commercial frame mounts](mechanical/README.md), [custom frame](mechanical/v2/README.md), [offline 3D viewer](mechanical/viewer/README.md) |
-| See structural and airflow studies | [Executed numerical FEA / virtual wind tunnel + ANSYS handoff](mechanical/studies/README.md) |
+| See structural and airflow studies | [Native CalculiX / OpenFOAM simulation results](mechanical/solvers/README.md), [Python screening / ANSYS handoff](mechanical/studies/README.md) |
 | View animated assembly | [Custom frame exploded-to-assembled animation](mechanical/animation/README.md) |
 | Step through assembly and estimate costs | Open [docs/index.html](docs/index.html) locally after extracting the repository. Export the budget as CSV. |
 
