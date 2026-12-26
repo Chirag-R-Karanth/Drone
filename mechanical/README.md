@@ -18,6 +18,7 @@ Open quad.scad in OpenSCAD and use F5 for the assembly view. The nose is +Y. Cha
 
 - [Offline interactive viewer](viewer/README.md) — both designs and individual parts.
 - [Exploded-to-assembled custom frame animation](animation/README.md) — MP4 and GIF.
+- [Native Gmsh, CalculiX and OpenFOAM solver results](solvers/README.md) — 3D structural and airflow simulation, mesh checks, plots and reproducible cases.
 - [Structural analysis and virtual wind tunnel](studies/README.md) — executed
   Python continuum FEA and reduced-Re LBM, plots, raw results, APDL deck and
   Fluent geometry handoff. ANSYS execution remains pending.

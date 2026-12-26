@@ -1,0 +1,19 @@
+{
+  "mesh_target_mm": 5.0,
+  "nodes": 17962,
+  "elements": 10222,
+  "cad_volume_mm3": 55652.710669083324,
+  "loaded_area_mm2": 1046.1336462534637,
+  "loaded_nodes": 727,
+  "fixed_nodes": 4290,
+  "gmsh_min_SICN": 0.08682409042262207,
+  "gmsh_mean_SICN": 0.7621544696714913,
+  "gmsh_version": "4.13.1",
+  "load_N": 6.0,
+  "mean_motor_displacement_mm": 1.7532906479192476,
+  "max_displacement_mm": 2.0395728069588954,
+  "peak_integration_vm_MPa": 4.708636728150428,
+  "p95_integration_vm_MPa": 1.3515658297795428,
+  "vertical_reaction_N": 6.000000390900006,
+  "integration_points": 40888
+}

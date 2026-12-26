@@ -1,0 +1,87 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object snappyHexMeshDict;
+}
+castellatedMesh true;
+snap true;
+addLayers false;
+geometry
+{
+    drone.stl { type triSurfaceMesh; name drone; }
+    nearBody { type searchableBox; min (-0.24 -0.24 -0.12); max (0.28 0.24 0.12); }
+    wake { type searchableBox; min (0.13 -0.26 -0.16); max (0.75 0.26 0.16); }
+}
+castellatedMeshControls
+{
+    maxLocalCells 1000000;
+    maxGlobalCells 1200000;
+    minRefinementCells 0;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 3;
+    features ();
+    refinementSurfaces
+    {
+        drone { level (@MINLEVEL@ @LEVEL@); patchInfo { type wall; } }
+    }
+    resolveFeatureAngle 35;
+    refinementRegions
+    {
+        nearBody { mode inside; levels ((1e15 2)); }
+        wake { mode inside; levels ((1e15 1)); }
+    }
+    locationInMesh (-0.55 0.05 0.05);
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSmoothPatch 5;
+    tolerance 1.5;
+    nSolveIter 50;
+    nRelaxIter 5;
+    nFeatureSnapIter 12;
+    implicitFeatureSnap true;
+    explicitFeatureSnap false;
+    multiRegionFeatureSnap false;
+}
+addLayersControls
+{
+    relativeSizes true;
+    layers {};
+    expansionRatio 1.0;
+    finalLayerThickness 0.3;
+    minThickness 0.1;
+    nGrow 0;
+    featureAngle 60;
+    nRelaxIter 3;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+}
+meshQualityControls
+{
+    maxNonOrtho 65;
+    maxBoundarySkewness 4;
+    maxInternalSkewness 4;
+    maxConcave 65;
+    minVol 1e-13;
+    minTetQuality 1e-15;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.05;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+    relaxed { maxNonOrtho 75; }
+}
+mergeTolerance 1e-6;
